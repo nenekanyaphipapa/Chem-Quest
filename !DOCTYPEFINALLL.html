@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <title>Chem Quest - Game Page</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gradient-to-br from-pink-50 via-sky-50 to-blue-50 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-pink-400 to-sky-400 text-white py-6 shadow relative">
+    <img
+      src="SKNlogo.png"
+      alt="Chem Quest Logo"
+      class="absolute top-4 left-4 w-14 h-auto border-2 border-gray-800 rounded-lg bg-white p-1"
+    />
+
+    <div class="max-w-6xl mx-auto px-4 py-2 text-center">
+      <h1 class="text-5xl md:text-6xl font-bold tracking-wider text-blue-100">
+        "CHEM<span class="text-pink-200">QUEST"</span>
+      </h1>
+      <p class="text-lg mt-3">โครงงานวิชาเคมี</p>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl mx-auto px-2 py-8 grid grid-cols-1 lg:grid-cols-10 gap-6">
+
+    <!-- Game Area -->
+    <section class="lg:col-span-7 bg-white/90 backdrop-blur rounded-2xl shadow p-4 border border-pink-200">
+      <h2 class="text-xl font-semibold mb-3">🎮 เล่นเกม</h2>
+
+      <!-- Game Container-->
+      <div
+        id="gameContainer"
+        class="relative w-full aspect-video bg-black rounded-xl overflow-hidden">
+
+        <!-- Fullscreen Button -->
+        <button
+          onclick="openFullscreen()"
+          class="absolute top-3 right-3 z-10 bg-black/70 text-white px-3 py-1 rounded-md text-sm hover:bg-black">
+          ⛶ Fullscreen
+        </button>
+
+        <!-- Game iframe -->
+        <iframe
+          src="http://127.0.0.1:8082"
+          class="w-full h-full border-none"
+          allow="autoplay; fullscreen">
+        </iframe>
+
+      </div>
+
+      <p class="text-sm text-gray-500 mt-2">
+        * แสดงผลแบบย่อสัดส่วน 16:9 และสามารถกดเต็มหน้าจอได้ [ขนาดเกมจริง 1920×1080 (หากจอเล็กสามารถเลื่อนดูได้)]
+      </p>
+    </section>
+
+    <!-- Info Panel -->
+    <aside class="lg:col-span-3 bg-white/90 backdrop-blur rounded-2xl shadow p-4 border border-sky-200">
+      <h2 class="text-xl font-semibold mb-3">📘 เกี่ยวกับเกม</h2>
+      <p class="text-sm text-gray-700 leading-relaxed">
+        Chem Quest คือเกมแนวผจญภัยผสมความรู้ทางเคมี ผู้เล่นจะต้องออกเดินทางตามหา
+        ธาตุที่กระจัดกระจาย เพื่อนำโลกกลับคืนสู่สมดุล
+      </p>
+
+      <div class="mt-4">
+        <h3 class="font-medium">👤 ผู้จัดทำ</h3>
+        <ul class="text-sm text-gray-700 list-disc list-inside">
+          <li>นายคณณัฏฐ์ ยิ่งยศกำจรชัย ม.6/9 เลขที่ 2</li>
+          <li>นายอริยสัจจ์ อัสดรทิพย์กุล ม.6/9 เลขที่ 3</li>
+          <li>นายพิภู กันสัตรูห่าง ม.6/9 เลขที่ 23</li>
+          <li>นายสถิตคุณ คงไชโย ม.6/9 เลขที่ 29</li>
+          <li>นางสาวกันต์ญพิภา ชุ่มชวย ม.6/9 เลขที่ 33</li>
+          <li>นางสาวญาณิศา พงษ์สุวรรณ์ ม.6/9 เลขที่ 34</li>
+          <li>นางสาวพิชญพัชร ฉิมพาลีล้อม ม.6/9 เลขที่ 35</li>
+          <li>นางสาวปริม ปุณญาวนิช ม.6/9 เลขที่ 37</li>
+        </ul>
+      </div>
+
+      <div class="mt-4">
+        <h3 class="font-medium">🧪 วิชาที่เกี่ยวข้อง</h3>
+        <ul class="text-sm text-gray-700 list-disc list-inside">
+          <li>วิชาเคมีเพิ่มเติม 5 (ว33235)</li>
+        </ul>
+      </div>
+
+      <div class="mt-4">
+        <h3 class="font-medium">👩🏻‍🏫 เสนอ</h3>
+        <ul class="text-sm text-gray-700 list-disc list-inside">
+          <li>คุณครูกฤติยา สมแสง</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gradient-to-r from-pink-400 to-sky-400 text-white text-center py-4 text-sm">
+    © 2025 Chem Quest Project | โรงเรียนสวนกุหลาบวิทยาลัย นนทบุรี
+  </footer>
+
+  <!-- Fullscreen Script -->
+  <script>
+    function openFullscreen() {
+      const elem = document.getElementById("gameContainer");
+
+      if (elem.requestFullscreen) {
+        elem.requestFullscreen();
+      } else if (elem.webkitRequestFullscreen) {
+        elem.webkitRequestFullscreen(); // Safari
+      } else if (elem.msRequestFullscreen) {
+        elem.msRequestFullscreen(); // Edge เก่า
+      }
+    }
+  </script>
+
+</body>
+</html>
